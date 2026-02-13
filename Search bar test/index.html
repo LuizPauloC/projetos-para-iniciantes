@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search.me</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/128/2311/2311526.png" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <div class="search-box">
+            <input type="text" class="search-bar" placeholder="Search here..." oninput="preSearch()" onfocus="focus()">
+            <button class="search-btn">Search</button>
+            <div class="search-results">
+                <ul class="search-results-list">
+                    <li class="search-result-item">Search for something...</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script>
+        let names = ['Ana', 'Bia', 'Carlos', 'Daniel', 'Eduardo', 'Felipe', 'Gustavo', 'Hugo', 'Igor', 'João'];
+        let searchResults = document.querySelector('.search-results-list');
+        let searchBox = document.querySelector('.search-bar');
+        let searchBtn = document.querySelector('.search-btn');
+
+        function preSearch() {
+            searchResults.innerHTML = '';
+            let searchValue = searchBox.value;
+            if (searchValue.length > 0) {
+                search(searchValue);
+            } else {
+                searchResults.innerHTML = '<li class="search-result-item">Search for something...</li>';
+            }
+        }
+
+        function search(value) {
+            let results = names.filter(name => name.toLowerCase().includes(value.toLowerCase()));
+            if (results.length > 0) {
+                results.forEach(result => {
+                    searchResults.innerHTML += `<li class="search-result-item">${result}</li>`;
+                });
+            } else {
+                searchResults.innerHTML = '<li class="search-result-item">No results found...</li>';
+            }
+        }
+
+        function focus() {
+            searchResults.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
